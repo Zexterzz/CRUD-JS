@@ -14,15 +14,15 @@ CREATE TABLE IF NOT EXISTS cliente (
 
 DELIMITER //
 
-CREATE PROCEDURE inserirCliente (
+    CREATE PROCEDURE inserirCliente (
     IN p_nome VARCHAR(100),
     IN p_email VARCHAR(100),
     IN p_telefone VARCHAR(20),
     IN p_endereco VARCHAR(255)
-)
-BEGIN
+    )
+    BEGIN
     INSERT INTO cliente (nome, email, telefone, endereco)
     VALUES (p_nome, p_email, p_telefone, p_endereco);
-END //
+    END //
 
 DELIMITER ;

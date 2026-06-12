@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Consultar Clientes</h1>
+    <form action="/consultarCliente" method="post">
+        <label for="nome">Nome do Cliente:</label><br>
+        <input type="text" id="nome" name="nome" required><br><br>
+        <input type="submit" value="Consultar">
+    </form>
+
+    <div id="resultado">
+      
+        <h2>Resultados:</h2>
+        <ul id="lista-clientes"></ul>
+    </div>
+
+     <div id="editar-cliente">
+        <h1>Editar Cliente</h1>
+        <form id="form-editar" action="/editarCliente" method="post">
+            <input type="hidden" id="edit-id" name="id">
+            <label for="edit-nome">Nome:</label><br>
+            <input type="text" id="edit-nome" name="nome" required><br><br>
+            <label for="edit-email">Email:</label><br>
+            <input type="email" id="edit-email" name="email" required><br><br>
+            <label for="edit-telefone">Telefone:</label><br>
+            <input type="text" id="edit-telefone" name="telefone" required><br><br>
+            <label for="edit-endereco">Endereço:</label><br>
+            <input type="text" id="edit-endereco" name="endereco" required><br><br>
+            <input type="submit" value="Salvar Alterações">
+        </form>
+    </div>
+
+    <script>
+        const consultaRealizada = localStorage.getItem('consultaRealizada') == 'true'
+        const clientes = JSON.parse(localStorage.getItem('clientes') || '[]');
+
+         localStorage.removeItem('clientes');
+         localStorage.removeItem('consultaRealizada');
+
+        if(consultaRealizada){
+         if(clientes.length > 0 ){
+
+            const lista = document.getElementById('lista-clientes');
+
+            clientes.forEach((cliente) => {
+                const li = document.createElement ('li');
+
+                li.textContent = 
+
+                'ID: ' +          cliente.id + 
+                'Nome: ' +        cliente.nome +
+                'Email: ' +        cliente.email +
+                'Telefone: ' +    cliente.telefone + 
+                'Endereço: ' +    cliente.endereco;
+
+                lista.appendChild(li);
+
+                
+            });
+            
+         }else{
+
+             alert('Cliente não encontrado');
+         }
+         }
+    </script>
+</body>
+</html>
